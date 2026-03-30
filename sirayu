@@ -1,0 +1,239 @@
+-- AYU MODERN SPAM GUI 👑 (FULL BLUE TRANSPARENT + ADMIN CMDS)
+
+local Players = game:GetService("Players")
+local TextChatService = game:GetService("TextChatService")
+local RunService = game:GetService("RunService")
+local SoundService = game:GetService("SoundService")
+local StarterGui = game:GetService("StarterGui")
+
+local player = Players.LocalPlayer
+local enabled = false
+
+-- ADMIN CONFIG
+local admins = {
+	[8318041345] = "akj20095",
+	[5152745411] = "tututututu_01"
+}
+
+--------------------------------------------------
+-- HELPER: NOTIFICATION SYSTEM
+--------------------------------------------------
+local function notify(title, text)
+	StarterGui:SetCore("SendNotification", {
+		Title = title,
+		Text = text,
+		Duration = 5,
+		Icon = "rbxassetid://11571556338" -- Crown Icon
+	})
+end
+
+--------------------------------------------------
+-- MESSAGES (Personalized for AYU)
+--------------------------------------------------
+local replies = {
+	"TMX MEH ICE","TMX MEH AYU","AYU PAPA BOL","TMX MEH Rocket ",
+	"TMX MEH RDP","TMX MEH TRUCK","TMX MEH ERA","AYU DADA HI KEHDE",
+	"TMX MEH BOOK ","TMX MEH REMOTE","TMX MEH STEEL","AYU BAP SE PANGA?",
+	"Tmx meh petroleum","DFFN KAB?","TMX MEH RELLS","TMX MEH AYU",
+	"TMX MEH MAJDOOR","TMX MEH SCRIPT","TMX MEH TREE","TMX MEH CLIP",
+	"TMX MEH VEGETABLE","TMX MEH GOAT","TMX MEH BLAZE","TMX MEH SALT",
+	"TMX MEH ROD","TMX MEH SALE","TMX MEH SOFA",
+	"TMX MEH KEYBOARD","TMX MEH SNIPER","AYU ON TOP",
+	"TMX MEH MONITOR","TMX MEH TABLE","TMX MEH GALAXLY",
+	"TMX MEH MUSHROOM","TMX MEH STONE","TMX MEH BOT",
+	"TMX MEH TAB","TMX MEH CYLINDER","TMX MEH KING",
+	"TMX MEH VOID","TMX MEH REAPER","TMX MEH GOD",
+	"TMX MEH MASTER","TMX MEH NOVA","TMX MEH BEAST",
+	"TMX MEH LEGEND","TMX MEH GHOST","TMX MEH NINJA",
+	"TMX MEH STAR","TMX MEH MOON","TMX MEH NEON",
+	"TMX MEH OMEGA","TMX MEH STICK","TMX MEH PAPER",
+	"TMX MEH STYLE","TMX MEH ALPHA","TMX MEH FISH",
+	"TMX MEH RADIO","TMX MEH WATER","TMX MEH BUILDING",
+	"TMX MEH UMBRELLA"
+}
+
+--------------------------------------------------
+-- SEND MESSAGE LOGIC
+--------------------------------------------------
+local function send(msg)
+	local channel = TextChatService.TextChannels:FindFirstChild("RBXGeneral")
+	if channel then
+		channel:SendAsync(msg)
+	end
+end
+
+--------------------------------------------------
+-- CORE SPAM FUNCTION
+--------------------------------------------------
+local function startSpamming(targetName, delayVal, styleChar)
+	if enabled then return end
+	
+	local delayTime = tonumber(delayVal) or 2
+	local style = (styleChar ~= "" and styleChar) or "_"
+	local line = string.rep(style, 20)
+	
+	enabled = true
+	task.spawn(function()
+		while enabled do
+			for _, msg in ipairs(replies) do
+				if not enabled then break end
+				send(line .. " " .. targetName .. " " .. msg)
+				task.wait(delayTime)
+			end
+			task.wait()
+		end
+	end)
+end
+
+--------------------------------------------------
+-- GUI INITIALIZATION
+--------------------------------------------------
+local gui = Instance.new("ScreenGui")
+gui.Name = "AyuSpamGui"
+gui.Parent = player:WaitForChild("PlayerGui")
+gui.ResetOnSpawn = false
+
+local frame = Instance.new("Frame")
+frame.Parent = gui
+frame.Size = UDim2.new(0, 300, 0, 310) -- Slightly increased height for credit
+frame.Position = UDim2.new(0.5, -150, 0.5, -155)
+frame.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+frame.BackgroundTransparency = 0.25
+frame.Visible = false
+frame.Active = true
+frame.Draggable = true 
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 12)
+
+local title = Instance.new("TextLabel")
+title.Parent = frame
+title.Size = UDim2.new(1, 0, 0, 35)
+title.BackgroundColor3 = Color3.fromRGB(0, 90, 200)
+title.Text = "AYU ULTIMATE SPAMMER 👑"
+title.TextColor3 = Color3.new(1, 1, 1)
+title.Font = Enum.Font.GothamBold
+title.TextScaled = true
+Instance.new("UICorner", title)
+
+local nameBox = Instance.new("TextBox")
+nameBox.Parent = frame
+nameBox.Size = UDim2.new(0, 250, 0, 35)
+nameBox.Position = UDim2.new(0, 25, 0, 50)
+nameBox.PlaceholderText = "Enter Name..."
+nameBox.BackgroundColor3 = Color3.fromRGB(0, 80, 180)
+nameBox.TextColor3 = Color3.new(1, 1, 1)
+Instance.new("UICorner", nameBox)
+
+local delayBox = Instance.new("TextBox")
+delayBox.Parent = frame
+delayBox.Size = UDim2.new(0, 250, 0, 35)
+delayBox.Position = UDim2.new(0, 25, 0, 95)
+delayBox.PlaceholderText = "Delay (default 2)..."
+delayBox.BackgroundColor3 = Color3.fromRGB(0, 80, 180)
+delayBox.TextColor3 = Color3.new(1, 1, 1)
+Instance.new("UICorner", delayBox)
+
+local lineBox = Instance.new("TextBox")
+lineBox.Parent = frame
+lineBox.Size = UDim2.new(0, 250, 0, 35)
+lineBox.Position = UDim2.new(0, 25, 0, 140)
+lineBox.PlaceholderText = "Line Style (_ @ #)..."
+lineBox.BackgroundColor3 = Color3.fromRGB(0, 80, 180)
+lineBox.TextColor3 = Color3.new(1, 1, 1)
+Instance.new("UICorner", lineBox)
+
+local startBtn = Instance.new("TextButton")
+startBtn.Parent = frame
+startBtn.Size = UDim2.new(0, 110, 0, 40)
+startBtn.Position = UDim2.new(0, 25, 0, 190)
+startBtn.Text = "START"
+startBtn.BackgroundColor3 = Color3.fromRGB(0, 180, 255)
+startBtn.TextColor3 = Color3.new(1, 1, 1)
+Instance.new("UICorner", startBtn)
+
+local stopBtn = Instance.new("TextButton")
+stopBtn.Parent = frame
+stopBtn.Size = UDim2.new(0, 110, 0, 40)
+stopBtn.Position = UDim2.new(0, 165, 0, 190)
+stopBtn.Text = "OFF"
+stopBtn.BackgroundColor3 = Color3.fromRGB(255, 80, 80)
+stopBtn.TextColor3 = Color3.new(1, 1, 1)
+Instance.new("UICorner", stopBtn)
+
+--------------------------------------------------
+-- RED CREDIT LINE
+--------------------------------------------------
+local creditLabel = Instance.new("TextLabel")
+creditLabel.Parent = frame
+creditLabel.Size = UDim2.new(1, 0, 0, 20)
+creditLabel.Position = UDim2.new(0, 0, 0, 245)
+creditLabel.BackgroundTransparency = 1
+creditLabel.Text = "Credit to Sir_Anil"
+creditLabel.TextColor3 = Color3.fromRGB(255, 0, 0) -- Pure Red
+creditLabel.Font = Enum.Font.GothamBold
+creditLabel.TextSize = 14
+creditLabel.ZIndex = 2
+
+local float = Instance.new("TextButton")
+float.Parent = gui
+float.Size = UDim2.new(0, 55, 0, 55)
+float.Position = UDim2.new(0, 120, 0, 220)
+float.Text = "AYU V1"
+float.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+float.TextColor3 = Color3.new(1, 1, 1)
+float.Draggable = true
+Instance.new("UICorner", float).CornerRadius = UDim.new(1, 0)
+
+--------------------------------------------------
+-- BUTTON LOGIC
+--------------------------------------------------
+float.MouseButton1Click:Connect(function() frame.Visible = not frame.Visible end)
+
+startBtn.MouseButton1Click:Connect(function()
+	if nameBox.Text ~= "" then
+		startSpamming(nameBox.Text, delayBox.Text, lineBox.Text)
+		startBtn.Text = "RUNNING"
+	end
+end)
+
+stopBtn.MouseButton1Click:Connect(function()
+	enabled = false
+	startBtn.Text = "START"
+end)
+
+--------------------------------------------------
+-- ADMIN COMMANDS SYSTEM
+--------------------------------------------------
+local function onChatted(msg, speaker)
+	if admins[speaker.UserId] then
+		local lowerMsg = msg:lower()
+		
+		-- COMMAND: !spam [name]
+		if lowerMsg:sub(1, 6) == "!spam " then
+			local target = msg:sub(7)
+			if target ~= "" then
+				enabled = false -- reset loop if running
+				task.wait(0.1)
+				startSpamming(target, delayBox.Text, lineBox.Text)
+				notify("ADMIN COMMAND", "Spam started by Admin: " .. speaker.Name .. " on target: " .. target)
+				startBtn.Text = "RUNNING"
+			end
+			
+		-- COMMAND: !stop
+		elseif lowerMsg == "!stop" then
+			enabled = false
+			notify("ADMIN COMMAND", "Spam stopped by Admin: " .. speaker.Name)
+			startBtn.Text = "START"
+		end
+	end
+end
+
+-- Hooking into the Chat Service for Admins
+TextChatService.MessageReceived:Connect(function(textResult)
+	local speaker = Players:GetPlayerByUserId(textResult.TextSource.UserId)
+	if speaker then
+		onChatted(textResult.Text, speaker)
+	end
+end)
+
+-- Startup Notification
+notify("AYU V1", "Script Loaded. Admins: akj20095, tututututu_01")
