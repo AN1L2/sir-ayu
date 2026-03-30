@@ -70,7 +70,7 @@ local function startSpamming(targetName, delayVal, styleChar)
 	
 	local delayTime = tonumber(delayVal) or 2
 	local style = (styleChar ~= "" and styleChar) or "_"
-	local line = string.rep(style, 20)
+	local line = string.rep(style, 160)
 	
 	enabled = true
 	task.spawn(function()
